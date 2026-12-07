@@ -114,7 +114,7 @@ config("compiler") {
 
     # Stack protection.
     if (is_mac) {
-      cflags += [ "-fstack-protector-all" ]
+      cflags += [ "-fstack-protector-all" , "-Wno-ignored-attributes",]
     } else if (!is_ios && !is_wasm && !is_qnx) {
       cflags += [
         "-fstack-protector",
